@@ -1,0 +1,151 @@
+/* ============================================
+   SHOWCASE STYLES — Home and Journey pages only
+   (the information pages keep style.css alone)
+   Font: Aref Ruqaa (Ruqaa Arabic calligraphy, with Latin letters)
+   Colours: "Saffron & Indigo"
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap');
+
+:root {
+  --indigo: #1B1F3B;      /* desert night */
+  --majorelle: #2E4BC6;   /* Marrakech blue */
+  --saffron: #E3A72F;
+  --terra: #B5482E;
+  --rose: #D98C6A;        /* dunes at sunset */
+  --sandy: #F3E3C3;
+  --font-ruqaa: 'Aref Ruqaa', 'Playfair Display', serif;
+
+  /* chapter colours: the day passing along the route */
+  --c-marrakech: #F6E7CC;
+  --c-road1: #F2DDB8;
+  --c-todra: #EFD3A8;
+  --c-road2: #EBC48F;
+  --c-desert: #1B1F3B;
+  --c-road3: #F0D2B8;
+  --c-agdz: #ECE3C4;
+  --c-road4: #F2D7A6;
+  --c-taroudant: #EFCBB0;
+  --c-road5: #E9E2CC;
+  --c-atlantic: #DCE9EC;
+}
+
+/* faint gold eight-point-star tile pattern (zellij-like), drawn inline: no image file */
+.zellij {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23B5822A' stroke-width='1' opacity='0.13'%3E%3Cpath d='M40 10 L48 32 L70 40 L48 48 L40 70 L32 48 L10 40 L32 32 Z'/%3E%3Crect x='25' y='25' width='30' height='30' transform='rotate(45 40 40)'/%3E%3Crect x='25' y='25' width='30' height='30'/%3E%3C/g%3E%3C/svg%3E");
+}
+.zellij-night {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23E3A72F' stroke-width='1' opacity='0.12'%3E%3Cpath d='M40 10 L48 32 L70 40 L48 48 L40 70 L32 48 L10 40 L32 32 Z'/%3E%3Crect x='25' y='25' width='30' height='30' transform='rotate(45 40 40)'/%3E%3Crect x='25' y='25' width='30' height='30'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.ruqaa { font-family: var(--font-ruqaa); }
+
+/* ---------- HOME: photo on the right fading into desert night ---------- */
+body.home { background: var(--indigo); }
+.home-hero { position: relative; min-height: 100vh; background: var(--indigo); overflow: hidden; }
+.home-hero .img {
+  position: absolute; inset: 0 0 0 30%;
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 25%, #000 65%);
+          mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 25%, #000 65%);
+}
+.home-hero .txt { position: relative; z-index: 2; max-width: 640px; padding: 20vh 0 12vh 7vw; color: var(--sandy); }
+.home-hero .kicker { font-family: var(--font-sans); letter-spacing: 0.3em; font-size: 0.8rem; color: var(--saffron); text-transform: uppercase; }
+.home-hero .ar { font-family: var(--font-ruqaa); font-size: 2.6rem; color: var(--saffron); opacity: 0.85; margin-top: 0.5rem; }
+.home-hero h1 { font-family: var(--font-ruqaa); font-weight: 700; font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1.05; margin: 0.4rem 0 1rem; color: #fff; }
+.home-hero p.lead { font-family: var(--font-body); font-size: 1.5rem; line-height: 1.55; color: var(--sandy); }
+.btn-saffron {
+  display: inline-block; margin-top: 1.5rem; padding: 0.9rem 2rem;
+  border: 1px solid var(--saffron); color: var(--saffron); text-decoration: none;
+  font-family: var(--font-sans); letter-spacing: 0.15em; font-size: 0.8rem; text-transform: uppercase;
+  transition: background 0.3s, color 0.3s;
+}
+.btn-saffron:hover { background: var(--saffron); color: var(--indigo); }
+.home-links { margin-top: 2.5rem; font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--sandy); opacity: 0.8; line-height: 2; }
+.home-links a { color: var(--sandy); margin-right: 1.2rem; }
+body.home footer, body.journey footer { background: var(--indigo); color: var(--sandy); }
+body.home footer a, body.journey footer a { color: var(--saffron); }
+
+/* ---------- JOURNEY ---------- */
+body.journey { background: var(--c-marrakech); }
+.j-hero { position: relative; height: 92vh; min-height: 560px; overflow: hidden; background: var(--c-marrakech); }
+.j-hero .img, .chapter-photo .img {
+  position: absolute; inset: 0;
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, rgba(0,0,0,0.5) 70%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 40%, rgba(0,0,0,0.5) 70%, transparent 100%);
+}
+.j-hero .txt { position: absolute; left: 0; right: 0; bottom: 5vh; text-align: center; padding: 0 1rem; }
+.j-hero h1 { font-family: var(--font-ruqaa); font-weight: 700; font-size: clamp(3.2rem, 8vw, 6rem); margin: 0; color: var(--terra); }
+.j-hero p { font-family: var(--font-body); font-size: 1.5rem; color: #4a3424; max-width: 720px; margin: 0.3rem auto 0; }
+
+.chapter { position: relative; padding: 0 0 4rem; }
+.chapter-photo { position: relative; height: 70vh; min-height: 420px; }
+.chapter-inner { max-width: 900px; margin: -6rem auto 0; padding: 0 1.5rem; position: relative; z-index: 2; }
+.chapter .kicker { font-family: var(--font-sans); letter-spacing: 0.3em; font-size: 0.75rem; text-transform: uppercase; color: var(--terra); }
+.chapter h2 { font-family: var(--font-ruqaa); font-weight: 700; font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.1; margin: 0.3rem 0 1rem; color: #3a2418; }
+.chapter p { font-family: var(--font-body); font-size: 1.3rem; line-height: 1.75; color: #33261d; margin-bottom: 1.1rem; }
+.chapter p.lead { font-size: 1.55rem; font-style: italic; color: #5a3a26; }
+
+/* the road between places: no big photo, a strip of pictures instead */
+.road { padding: 4rem 0 4rem; }
+.road .chapter-inner { margin-top: 0; }
+.road h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
+
+.strip { max-width: 1200px; margin: 2rem auto 0; padding: 0 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.strip figure { margin: 0; }
+.strip .ph-img { height: 260px; border-radius: 6px; background-size: cover; background-position: center; box-shadow: 0 10px 30px rgba(60, 30, 10, 0.18); }
+.strip figcaption { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: #6a4a34; margin-top: 0.5rem; }
+
+/* the desert night: text turns pale on indigo */
+.chapter.night h2 { color: var(--sandy); }
+.chapter.night p { color: #E8DCC4; }
+.chapter.night p.lead { color: var(--rose); }
+.chapter.night .kicker { color: var(--saffron); }
+.chapter.night .strip figcaption { color: var(--sandy); }
+
+/* soft colour bands between chapters (no text): the day changing */
+.band { height: 140px; }
+
+.closing { text-align: center; padding: 5rem 1.5rem 6rem; }
+.closing h2 { font-family: var(--font-ruqaa); font-size: clamp(2.4rem, 5vw, 3.6rem); color: var(--indigo); margin: 0 0 1rem; }
+.closing p { font-family: var(--font-body); font-size: 1.35rem; max-width: 720px; margin: 0 auto 1rem; color: #2d3a40; line-height: 1.7; }
+.closing .btn-saffron { border-color: var(--indigo); color: var(--indigo); }
+.closing .btn-saffron:hover { background: var(--indigo); color: var(--sandy); }
+
+@media (max-width: 768px) {
+  .home-hero .img { inset: 0; opacity: 0.45; -webkit-mask-image: none; mask-image: none; }
+  .home-hero .txt { padding: 16vh 1.5rem 8vh; }
+  .chapter-photo { height: 50vh; min-height: 300px; }
+  .chapter-inner { margin-top: -3rem; }
+  .chapter p { font-size: 1.15rem; }
+}
+
+/* ---------- the desert night: the starry sky fades in behind the end of the first paragraph ---------- */
+.sky-zone { position: relative; margin-top: -6rem; padding: 0 0 4rem; }   /* begins where the text begins, just under the palms photo */
+.sky-zone .sky {
+  position: absolute; inset: 0;
+  background-position: center bottom; background-size: cover; background-repeat: no-repeat;
+  filter: brightness(1.45) contrast(1.15) saturate(1.1);   /* lifts the fainter stars; the photo file is unchanged */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 4.5rem, rgba(0,0,0,0.25) 10rem, rgba(0,0,0,0.6) 16.5rem, #000 25rem, #000 calc(100% - 7rem), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, transparent 4.5rem, rgba(0,0,0,0.25) 10rem, rgba(0,0,0,0.6) 16.5rem, #000 25rem, #000 calc(100% - 7rem), transparent 100%);
+}
+.sky-zone .chapter-inner { margin-top: 0; }
+.sky-label {
+  position: relative; z-index: 2; max-width: 1200px; margin: 34vh auto 0; padding: 0 1.5rem; text-align: right;
+  font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sandy); opacity: 0.75;
+}
+.sky-cards { position: relative; z-index: 2; display: flex; justify-content: center; gap: 2rem; padding: 0 1.5rem; margin-top: 1.5rem; }   /* below the sky, so the horizon stays clear */
+.sky-cards figure { margin: 0; width: min(380px, 42vw); }
+.sky-cards .ph-img {
+  height: 250px; border-radius: 6px; background-size: cover; background-position: center;
+  border: 3px solid rgba(243, 227, 195, 0.85);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+}
+.sky-cards figcaption { font-family: var(--font-sans); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sandy); margin-top: 0.5rem; text-align: center; }
+
+@media (max-width: 768px) {
+  .sky-label { margin-top: 18vh; }
+  .sky-cards { flex-direction: column; align-items: center; gap: 1.25rem; }
+  .sky-cards figure { width: 86vw; }
+  .sky-cards .ph-img { height: 220px; }
+}

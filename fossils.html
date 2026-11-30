@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fossils &amp; Souvenirs - Morocco 2027</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .fossil-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-lg) 0;
+        }
+        
+        .test-card {
+            background: var(--cream);
+            padding: var(--space-md);
+            border-left: 4px solid var(--terracotta);
+            border-radius: 4px;
+        }
+        
+        .test-card h4 {
+            color: var(--terracotta);
+            margin-top: 0;
+            font-family: var(--font-display);
+        }
+        
+        .photo-placeholder {
+            background: linear-gradient(135deg, #e8dcc8 0%, #d4b894 100%);
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-blue);
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            text-align: center;
+            border-radius: 8px;
+            margin: var(--space-lg) 0;
+            border: 2px dashed var(--terracotta);
+        }
+        
+        .price-table {
+            width: 100%;
+            margin: var(--space-lg) 0;
+            font-size: 0.875rem;
+        }
+        
+        .price-table th {
+            background: var(--deep-blue);
+            color: var(--warm-white);
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .price-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--sand);
+        }
+        
+        .price-table tr:nth-child(even) {
+            background: var(--cream);
+        }
+        
+        .warning-box {
+            background: #fef3e8;
+            border-left: 4px solid #C1512E;
+            padding: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+        
+        .success-box {
+            background: #e8f4e8;
+            border-left: 4px solid #7A895B;
+            padding: var(--space-md);
+            margin: var(--space-lg) 0;
+        }
+    </style>
+    <style>
+        .gallery-photo {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .gallery-photo .photo-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem 1rem 0.75rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+            color: #FFFEF9;
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-align: center;
+            line-height: 1.4;
+        }
+        .page-header-background.has-photo {
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
+        .page-header-background.has-photo::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(26, 75, 109, 0.6), rgba(193, 81, 46, 0.4));
+        }
+        .location-card-photo {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">Morocco 2027</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="journey.html">Journey</a></li>
+                <li><a href="itinerary-daily.html">Daily Guide</a></li>
+                <li><a href="itinerary-summary.html">Summary</a></li>
+                <li><a href="practical.html">Practical</a></li>
+                <li><a href="fossils.html" class="active">Fossils</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="page-header">
+        <div class="page-header-background has-photo" style="background-image: url('photo_brochure/morocco%20ammonites.webp');"></div>
+        <div class="page-header-content">
+            <p class="subtitle">Shopping Guide</p>
+            <h1>Fossils & Meteorites</h1>
+            <p class="lead-text">What to buy, where to buy it, and how to spot fakes</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Introduction -->
+        <section class="content-section">
+            <p class="subtitle">Why Morocco?</p>
+            <h2>Morocco's Fossil Capital</h2>
+
+            <div class="info-box">
+                <p><strong>The country around Erfoud has been called the largest open-air fossil museum in the world.</strong> Around 400 to 360 million years ago, in the Devonian, this desert was the floor of an ancient sea. Its creatures turned to stone in the limestone, and today they are cut, freed and polished in the workshops of Erfoud.</p>
+            </div>
+
+            <div class="two-column mb-lg">
+                <div>
+                    <h3>What You'll Find</h3>
+                    <p><strong>Trilobites:</strong> armoured sea creatures; most sold here are about 390–410 million years old<br>
+                    <strong>Goniatites ("ammonites"):</strong> coiled shells, early relatives of the ammonites, about 370–390 million years old<br>
+                    <strong>Orthoceras:</strong> straight-shelled relatives of today's nautilus and squid, about 370–390 million years old<br>
+                    <strong>Meteorites:</strong> Agoudal iron meteorites</p>
+                </div>
+                <div>
+                    <h3>The Industry</h3>
+                    <p><strong>More than 50,000 Moroccans</strong> earn a living mining, trading or exporting fossils and minerals<br>
+                    <strong>Over $40 million</strong> a year (an estimate from 2000)<br>
+                    <strong>Erfoud is the trading hub:</strong> middlemen gather there to buy from the diggers and preparers<br>
+                    <strong>BUT:</strong> Morocco is also famous for fakes!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Where to Shop -->
+        <section class="content-section">
+            <p class="subtitle">On Your Route</p>
+            <h2>Best Places to Buy</h2>
+
+            <div class="highlight-box mb-lg">
+                <h3>🏆 Erfoud / Rissani — Friday 2 April</h3>
+                <p><strong>Why here:</strong> Erfoud is the centre of the fossil trade, and the black limestone around it is full of fossils<br>
+                <strong>When:</strong> on the drive from Todra Gorge to Merzouga. This is the day with spare time for it, so Saturday can be a straight drive.<br>
+                <strong>Time:</strong> leave Hotel AZUL about 09:30 <span class="est">estimate</span>; about 1–1.5 hours of shopping, before meeting the camp at Riad Desert Camel at about 16:00</p>
+            </div>
+
+            <h3>Two Places on the Erfoud–Rissani Road</h3>
+            <div class="fossil-grid">
+                <div class="info-box">
+                    <h4>Tahiri Museum of Fossils</h4>
+                    <p><strong>Location:</strong> about 11 km from Erfoud on the Rissani road; look for the life-size dinosaur models outside<br>
+                    <strong>What:</strong> a private fossil museum with a shop. Important specimens are shown beside cheaper ones for sale.<br>
+                    <strong>Did you know:</strong> a trilobite, <em>Asteropyge tahiri</em>, is named after its owner, Brahim Tahiri</p>
+                </div>
+                <div class="info-box">
+                    <h4>Mezane Fossil Store</h4>
+                    <p><strong>Location:</strong> Km 16 on the Erfoud–Rissani road (N13)<br>
+                    <strong>What:</strong> a fossil shop on the same stretch of road as Tahiri</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Photo Placeholder 1 -->
+        <div class="photo-placeholder">
+            📸 PHOTO: Fossil shop exterior in Erfoud<br>
+            (Add your photo here after the trip!)
+        </div>
+
+        <!-- Rissani -->
+        <section class="content-section">
+            <p class="subtitle">While You're Here</p>
+            <h2>Rissani</h2>
+
+            <div class="two-column">
+                <div>
+                    <p>You enter Rissani through an ornate monumental gate. Just outside town lie the ruins of <strong>Sijilmassa</strong>, the great medieval caravan city that traded in gold and salt across the Sahara until it was destroyed in the 14th century. Rissani took over its trade.</p>
+                    <p>This is also the cradle of Morocco's ruling <strong>Alaouite</strong> dynasty. The mausoleum of their ancestor, Moulay Ali Cherif, stands on the southern edge of town.</p>
+                </div>
+                <div>
+                    <p>Mud-brick <strong>ksour</strong>, fortified villages, ring the oasis. Ksar Ouled Abdelhalim was built around 1900 as a governor's residence; Ksar El Fida is now a small museum.</p>
+                    <p><strong>The souk</strong> spills over with heaps of dates, cumin and saffron, and leather, with sheep, goats and cattle in their own pens and a "donkey car park" beside it. It is busiest on Tuesdays, Thursdays and Sundays, so on our Friday it will be quiet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- What to Buy -->
+        <section class="content-section">
+            <p class="subtitle">Shopping Guide</p>
+            <h2>What to Buy</h2>
+
+            <h3>Best Souvenirs for Beginners</h3>
+            <table class="price-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Description</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Small coiled shell</strong></td>
+                        <td>A goniatite, sold locally as an "ammonite"</td>
+                        <td>Classic display piece</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Simple Trilobite</strong></td>
+                        <td>Common species, well prepared</td>
+                        <td>Iconic fossil, conversation starter</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fossil Bowl/Plate</strong></td>
+                        <td>Polished black fossil-filled stone</td>
+                        <td>Practical + beautiful</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Orthoceras Wall Slab</strong></td>
+                        <td>Polished black limestone (sold locally as "marble") crowded with fossils</td>
+                        <td>Wall art (see below!)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Agoudal Meteorite</strong></td>
+                        <td>Small iron meteorite fragment</td>
+                        <td>A real space rock from Morocco!</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="success-box">
+                <h4>💡 About Prices</h4>
+                <p>Most pieces are unpriced, and a counter-offer is expected. Common fossils can be very cheap, while the finest trilobites sell for many thousands. We couldn't confirm current shop prices in Erfoud or Rissani, so set your own budget before you go in. <span class="ph">[Add: our budget]</span></p>
+                <p style="margin-top: 1rem;"><strong>A good mix:</strong> an orthoceras wall plate (ask about shipping if it is too big to carry), one good trilobite for the shelf, small coiled shells or orthoceras pieces as gifts, and a small Agoudal meteorite.</p>
+            </div>
+        </section>
+
+        <!-- Spotting Fakes -->
+        <section class="content-section">
+            <p class="subtitle">Authentication</p>
+            <h2>How to Spot Fake Fossils</h2>
+
+            <div class="warning-box">
+                <h4>🚨 The Fake Problem is Real</h4>
+                <p>Morocco produces superb fossils, and a big trade in fakes alongside them. Resin casts are the most common fake. Most real trilobites are found broken and glued back together, then freed from the rock grain by grain with a tiny sandblaster, so honest restoration is normal.</p>
+            </div>
+
+            <h3>The Essential Checks</h3>
+            <div class="fossil-grid">
+                <div class="test-card">
+                    <h4>1. Use a Magnifier ⭐</h4>
+                    <p><strong>Take:</strong> a small hand lens (and a UV torch if you have one)<br>
+                    <strong>Look for:</strong> tiny holes from trapped air bubbles, in the "skin" and in the rock around it<br>
+                    <strong>UV light:</strong> shows up painted resin and acrylic paint</p>
+                </div>
+                <div class="test-card">
+                    <h4>2. Look for "The Line"</h4>
+                    <p><strong>Red flag:</strong> a clean join between fossil and rock<br>
+                    <strong>Why:</strong> fakes are often cast in a mould from a real fossil, then set into rock; "composites" have parts glued on</p>
+                </div>
+                <div class="test-card">
+                    <h4>3. Detail Inspection</h4>
+                    <p><strong>Under the lens:</strong> check the eyes and the fine texture of the shell<br>
+                    <strong>Fakes:</strong> lose fine detail and may show carving marks</p>
+                </div>
+                <div class="test-card">
+                    <h4>4. The Tooth Test</h4>
+                    <p><strong>A collectors' folk check, not proof:</strong> bite gently; resin feels soft, like plastic<br>
+                    <strong>But:</strong> it won't show restoration on a real fossil</p>
+                </div>
+                <div class="test-card">
+                    <h4>5. Price Reality Check</h4>
+                    <p>Price is no proof either way. Value comes from rarity, condition and hours of preparation, and a suspiciously cheap spiny trilobite is often a cast.</p>
+                </div>
+                <div class="test-card">
+                    <h4>6. Ask the Dealer</h4>
+                    <p><strong>Good question:</strong> "Is this restored?"<br>
+                    <strong>Good dealers:</strong> say so openly; ask to see preparation photos</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Placeholder 2 -->
+        <div class="photo-placeholder">
+            📸 PHOTO: Close-up of authentic trilobite showing detail<br>
+            vs fake trilobite for comparison<br>
+            (Add your photos here after the trip!)
+        </div>
+
+        <!-- Wall Display Section -->
+        <section class="content-section">
+            <p class="subtitle">Home Display</p>
+            <h2>Wall-Hanging Fossil Art</h2>
+
+            <div class="info-box mb-lg">
+                <h3>🖼️ Orthoceras Plates</h3>
+                <p><strong>What they are:</strong> orthoceras, straight-shelled sea creatures, set in polished black limestone. In Erfoud's workshops the same fossil-filled stone is cut and polished into tables, sinks, fountains and even bathtubs, with a fine cloud of stone dust hanging over the craftsmen.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h3>Before You Buy a Plate</h3>
+                <p>Ask the shop whether hanging fittings are included, how much the plate weighs, and whether it will fit in a suitcase.<br>
+                For anything too big to carry, ask about packing, shipping, insurance and delivery time, and get it in writing.</p>
+            </div>
+        </section>
+
+        <!-- Meteorites -->
+        <section class="content-section">
+            <p class="subtitle">From Space!</p>
+            <h2>Agoudal Iron Meteorites</h2>
+
+            <div class="info-box">
+                <h3>🌠 What Are They?</h3>
+                <p><strong>Real meteorites</strong>, found near Agoudal, a village over 2,300 m up.</p>
+                <p style="margin-top: 1rem;"><strong>Fell:</strong> tens of thousands of years ago<br>
+                <strong>Composition:</strong> iron-nickel (5.5% nickel, 4.1 mg/g cobalt)<br>
+                <strong>Classification:</strong> IIAB iron<br>
+                <strong>Discovery:</strong> two pieces found in 2000 and sold to tourists without anyone knowing what they were; identified in September 2011. A search in 2012 turned up more than 100 kg in all, the largest piece 60 kg. Once sold as "Imilchil".<br>
+                <strong>Nearby:</strong> shatter cones mark an older, almost eroded impact structure, but scientists now think the meteorite did not make it</p>
+            </div>
+
+            <h3>Meteorite Price Guide</h3>
+            <table class="price-table">
+                <thead>
+                    <tr>
+                        <th>Where</th>
+                        <th>Weight</th>
+                        <th>Price</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>European / US dealers</td>
+                        <td>5–30 grams</td>
+                        <td>Roughly $2–4 per gram</td>
+                        <td>Smaller pieces cost more per gram. A useful yardstick; we found no Moroccan shop prices.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>How to Check a Meteorite</h3>
+            <div class="fossil-grid">
+                <div class="test-card">
+                    <h4>1. Magnet Test</h4>
+                    <p><strong>Real:</strong> an iron meteorite pulls a fridge magnet<br>
+                    <strong>But:</strong> so do scrap iron and steel, so a pass proves little on its own</p>
+                </div>
+                <div class="test-card">
+                    <h4>2. Weight</h4>
+                    <p><strong>Real:</strong> heavy for its size (dense iron-nickel). A hint, not proof.</p>
+                </div>
+                <div class="test-card">
+                    <h4>3. Appearance</h4>
+                    <p><strong>Look for:</strong> "thumbprint" pits (regmaglypts), though not every meteorite has them</p>
+                </div>
+                <div class="test-card">
+                    <h4>4. Documentation</h4>
+                    <p><strong>The correct name:</strong> "Agoudal, IIAB iron, Morocco". A seller's own certificate proves nothing on its own.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h4>⚠️ What About Tektites (Impact Glass)?</h4>
+                <p>Tektites called <strong>Indochinites</strong> come from Southeast Asia (Thailand, Cambodia, Laos, Vietnam), not Morocco. They are glass made on Earth by an impact about 790,000 years ago, and they have never been in space. For something genuinely Moroccan, stick with Agoudal meteorites or the fossils.</p>
+            </div>
+        </section>
+
+        <!-- Shopping Strategy -->
+        <section class="content-section">
+            <p class="subtitle">Pro Tips</p>
+            <h2>Your Shopping Strategy</h2>
+
+            <h3>Negotiation Tips</h3>
+            <div class="two-column">
+                <div class="info-box">
+                    <h4>DO:</h4>
+                    <p>✅ Browse first and decide what you like<br>
+                    ✅ Open at roughly a third to a half of the asking price, and rise slowly<br>
+                    ✅ Expect to settle well under three-quarters of the first price<br>
+                    ✅ Be friendly and respectful<br>
+                    ✅ Take your time, don't rush</p>
+                </div>
+                <div class="info-box">
+                    <h4>DON'T:</h4>
+                    <p>❌ Accept the first price<br>
+                    ❌ Feel pressured to buy<br>
+                    ❌ Skip the checks<br>
+                    ❌ Buy dinosaur bones or teeth<br>
+                    ❌ Buy "investment pieces" on impulse</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bringing Home -->
+        <section class="content-section">
+            <p class="subtitle">Customs & Transport</p>
+            <h2>Bringing Fossils Home</h2>
+
+            <div class="warning-box">
+                <h4>⚠️ Leaving Morocco</h4>
+                <p>Moroccan law requires permits to collect, sell and export fossils and meteorites, and some material, dinosaur bones and teeth especially, is restricted. Travellers have had fossils seized at airports. Buy small, common pieces from established shops, keep every receipt, and avoid dinosaur material.</p>
+            </div>
+
+            <div class="success-box">
+                <h4>✅ Arriving in the UK</h4>
+                <p><strong>Allowance:</strong> £390 of "other goods" per person. Above that, declare, and duty is charged on the whole value, not just the excess.</p>
+            </div>
+
+            <h3>Packing Tips</h3>
+            <div class="fossil-grid">
+                <div class="info-box">
+                    <h4>Small Fossils</h4>
+                    <p>Wrap in tissue or bubble wrap<br>
+                    Place in a sturdy box<br>
+                    Pack in the centre of the suitcase</p>
+                </div>
+                <div class="info-box">
+                    <h4>Medium Specimens</h4>
+                    <p>Checked luggage<br>
+                    Wrap in bubble wrap, then clothing<br>
+                    Centre of the suitcase, well cushioned</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="page-nav">
+            <a href="practical.html">← Practical</a>
+            <a href="index.html">Home →</a>
+        </nav>
+    </div>
+
+    <footer>
+        <p>Our Morocco Adventure • 30 March – 10 April 2027</p>
+        <p style="margin-top: 0.5rem; font-size: 0.875rem;">Fossil Guide • 2027 edition, facts checked November 2026</p>
+    </footer>
+</body>
+</html>
