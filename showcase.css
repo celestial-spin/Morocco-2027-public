@@ -149,3 +149,24 @@ body.journey { background: var(--c-marrakech); }
   .sky-cards figure { width: 86vw; }
   .sky-cards .ph-img { height: 220px; }
 }
+
+/* ---------- "Where we stay" panels on the Journey page ---------- */
+.stay { max-width: 1000px; margin: 2.5rem auto 0; padding: 0 1.5rem; position: relative; z-index: 2; }
+.stay-card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 1.75rem; align-items: center;
+  background: rgba(255, 250, 240, 0.6); border-left: 4px solid var(--saffron); border-radius: 8px; padding: 1.25rem;
+  box-shadow: 0 10px 30px rgba(60, 30, 10, 0.12); }
+.stay-card figure { margin: 0; }
+.stay-card .pair { display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+.stay-card .ph-img { height: 190px; border-radius: 6px; background-color: rgba(120, 80, 40, 0.15); background-size: cover; background-position: center; }
+.stay-card .credit { font-family: var(--font-sans); font-size: 0.7rem; letter-spacing: 0.04em; color: #6a4a34; margin-top: 0.4rem; }
+.stay-card .kicker { margin: 0; }
+.stay-card h3 { font-family: var(--font-ruqaa); font-weight: 700; font-size: clamp(1.8rem, 3.5vw, 2.4rem); line-height: 1.15; margin: 0.2rem 0 0.6rem; color: #3a2418; }
+.chapter .stay-card p { font-size: 1.15rem; line-height: 1.65; margin-bottom: 0.6rem; }
+.chapter.night .stay-card { background: rgba(10, 12, 35, 0.55); border-left-color: var(--saffron); }
+.chapter.night .stay-card h3 { color: var(--sandy); }
+.chapter.night .stay-card .credit { color: var(--sandy); opacity: 0.8; }
+@media (max-width: 768px) {
+  .stay-card { grid-template-columns: 1fr; }
+  .stay-card .pair { grid-template-columns: 1fr 1fr; }
+  .stay-card .ph-img { height: 170px; }
+}
